@@ -1,0 +1,36 @@
+threads=2 reps=3 kernel=neon
+
+=== i64 cell: 1 limb(s), 31-bit x 31-bit factors, 62-bit public product
+product is 62 bits; signed capacity of the gadget is 63 bits
+constraints=63 assignment_bits=187 committed_bits=124 padded_committed_bits=1048576 prime_bits=121 opening_path=Virtual setup_ms=0.5
+RESULT i64 cell: prove_ms(median of 3)=13.82 verify_ms=8.20 proof_bytes=233936 (spartan=816 opening=233088 root=32)
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Some("Spartan failed: Sumcheck(InvalidRoundClaim { round: 0 })"))
+CHECK 3 flipped proof byte refused: PASS (Some("BitZ verification failed: Reduction(GKR)"))
+CHECK 4 false product not accepted: PASS (Some("witness: circuit witness does not satisfy the constraints"))
+CHECK 5 cheating prover's proof not accepted: PASS (Some("verify: BitZ verification failed: Fold(TargetMismatch)"))
+
+=== 768-bit cell: 12 limb(s), 383-bit x 383-bit factors, 766-bit public product
+product is 766 bits; signed capacity of the gadget is 767 bits
+constraints=767 assignment_bits=2299 committed_bits=1532 padded_committed_bits=1048576 prime_bits=121 opening_path=Virtual setup_ms=0.9
+RESULT 768-bit cell: prove_ms(median of 3)=14.03 verify_ms=8.17 proof_bytes=234160 (spartan=1264 opening=232864 root=32)
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Some("Spartan failed: Sumcheck(InvalidRoundClaim { round: 0 })"))
+CHECK 3 flipped proof byte refused: PASS (Some("BitZ verification failed: Reduction(GKR)"))
+CHECK 4 false product not accepted: PASS (Some("witness: circuit witness does not satisfy the constraints"))
+CHECK 5 cheating prover's proof not accepted: PASS (Some("verify: BitZ verification failed: Fold(TargetMismatch)"))
+
+=== 7040-bit cell: 110 limb(s), 3519-bit x 3519-bit factors, 7038-bit public product
+product is 7037 bits; signed capacity of the gadget is 7039 bits
+constraints=7039 assignment_bits=21115 committed_bits=14076 padded_committed_bits=1048576 prime_bits=121 opening_path=Virtual setup_ms=16.0
+RESULT 7040-bit cell: prove_ms(median of 3)=21.06 verify_ms=13.18 proof_bytes=234624 (spartan=1600 opening=232992 root=32)
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Some("proof contains a field element outside the sampled modulus"))
+CHECK 3 flipped proof byte refused: PASS (Some("BitZ verification failed: Reduction(GKR)"))
+CHECK 4 false product not accepted: PASS (Some("witness: circuit witness does not satisfy the constraints"))
+CHECK 5 cheating prover's proof not accepted: PASS (Some("verify: BitZ verification failed: Fold(TargetMismatch)"))
+
+KERNEL=neon
+BATCH i64 cell: k=29000 constraints=29001 committed_bits=3596002 padded=4194304 prove_ms=147.8 verify_ms=23.4 proof_bytes=776752 prove_us_per_mul=5.1 prove_ns_per_committed_bit=41.1
+BATCH 768-bit cell: k=2350 constraints=2351 committed_bits=3600202 padded=4194304 prove_ms=147.4 verify_ms=22.3 proof_bytes=776848 prove_us_per_mul=62.7 prove_ns_per_committed_bit=41.0
+BATCH 7040-bit cell: k=256 constraints=257 committed_bits=3603458 padded=4194304 prove_ms=155.2 verify_ms=26.4 proof_bytes=774448 prove_us_per_mul=606.3 prove_ns_per_committed_bit=43.1
