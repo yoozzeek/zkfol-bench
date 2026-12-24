@@ -1,0 +1,73 @@
+threads=1 reps=10 build=public hiding=off security_bits=100
+STATEMENT bounds_42: rows=8 prove_ms(median of 10)=1.40 best_ms=1.26 verify_ms=0.76 proof_bytes=16936
+STATEMENT fib_doubled_mod_10000: rows=16 prove_ms(median of 10)=17.93 best_ms=17.01 verify_ms=2.81 proof_bytes=260232
+STATEMENT fib_regs_89: rows=128 prove_ms(median of 10)=3.82 best_ms=3.59 verify_ms=1.19 proof_bytes=68560
+STATEMENT hopped_64: rows=8 prove_ms(median of 10)=2.41 best_ms=2.33 verify_ms=1.25 proof_bytes=77360
+STATEMENT paid_2p40: rows=8 prove_ms(median of 10)=0.77 best_ms=0.71 verify_ms=0.61 proof_bytes=13736
+STATEMENT pick: rows=8 prove_ms(median of 10)=0.35 best_ms=0.34 verify_ms=0.54 proof_bytes=5712
+STATEMENT power_2p32: rows=64 prove_ms(median of 10)=6.43 best_ms=6.27 verify_ms=1.29 proof_bytes=85144
+STATEMENT sudoku_9x9: rows=16 prove_ms(median of 10)=3.03 best_ms=2.87 verify_ms=1.65 proof_bytes=128968
+STATEMENT regs_mod_1000: rows=1024 prove_ms(median of 10)=11.10 best_ms=11.06 verify_ms=1.66 proof_bytes=164792
+STATEMENT regs_mod_2000: rows=2048 prove_ms(median of 10)=21.41 best_ms=20.79 verify_ms=1.95 proof_bytes=215752
+STATEMENT regs_mod_4000: rows=4096 prove_ms(median of 10)=38.91 best_ms=38.30 verify_ms=2.50 proof_bytes=253560
+STATEMENT regs_mod_8000: rows=8192 prove_ms(median of 10)=69.18 best_ms=68.21 verify_ms=3.12 proof_bytes=286824
+statements: 12 measured, 0 refused by zkFOL, 0 failed
+FORGERY cell_plus_one of bounds_42: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of bounds_42 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of bounds_42: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of bounds_42 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY slack_below_zero of bounds_42: PASS (not committable: word 18446744073709551615 does not fit its 8-bit column)
+FORGERY cell_plus_one of fib_doubled_mod_10000: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of fib_doubled_mod_10000 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of fib_doubled_mod_10000: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of fib_doubled_mod_10000 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY shift_desync of fib_doubled_mod_10000: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of fib_doubled_mod_10000 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY forged_remainder of fib_doubled_mod_10000: PASS (not committable: word 18446744073709551489 does not fit its 16-bit column)
+FORGERY cell_plus_one of fib_regs_89: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of fib_regs_89 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of fib_regs_89: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of fib_regs_89 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY shift_desync of fib_regs_89: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of fib_regs_89 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY cell_plus_one of hopped_64: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of hopped_64 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of hopped_64: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of hopped_64 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY shift_desync of hopped_64: SKIPPED (shift by one row has no copy to claim)
+FORGERY wrong_read of hopped_64: PASS (proof refused: Chiplet(0) zerocheck rejected at Sumcheck)
+FORGERY wrong_read of hopped_64 on its own bounds: PASS (proof refused: Chiplet(0) zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of paid_2p40: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of paid_2p40 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of paid_2p40: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of paid_2p40 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY slack_below_zero of paid_2p40: PASS (not committable: word 1099511628677 does not fit its 16-bit column)
+FORGERY cell_plus_one of power_2p32: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of power_2p32 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of power_2p32: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of power_2p32 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY shift_desync of power_2p32: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of power_2p32 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY cell_plus_one of sudoku_9x9: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of sudoku_9x9 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of sudoku_9x9: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of sudoku_9x9 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY shift_desync of sudoku_9x9: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of sudoku_9x9 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY wrong_multiset of sudoku_9x9: PASS (proof refused: bus sums do not cancel)
+FORGERY wrong_multiset of sudoku_9x9 on its own bounds: PASS (proof refused: bus sums do not cancel)
+FORGERY cell_plus_one of regs_mod_1000: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY cell_plus_one of regs_mod_1000 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of regs_mod_1000: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY selector_flip of regs_mod_1000 on its own bounds: PASS (proof refused: Main zerocheck rejected at Sumcheck)
+FORGERY shift_desync of regs_mod_1000: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of regs_mod_1000 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY forged_remainder of regs_mod_1000: PASS (not committable: word 18446744073709547964 does not fit its 16-bit column)
+forgeries: 36 refused by the verifier, 14 not committable, 1 skipped, 0 unsupported, 0 failed
+CHECK repeated_values honest: PASS (verifies)
+CHECK repeated_values forged: PASS (proof refused: bus sums do not cancel)
+CHECK shared_address honest: PASS (verifies)
+CHECK shared_address forged: PASS (proof refused: Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK permuted_values honest: PASS (verifies)
+CHECK permuted_values forged: PASS (proof refused: bus sums do not cancel)
+binding: 118 changed statements refused, 0 accepted

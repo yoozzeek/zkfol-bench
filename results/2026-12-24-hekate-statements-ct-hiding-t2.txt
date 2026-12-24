@@ -1,0 +1,73 @@
+threads=2 reps=10 build=ct hiding=on security_bits=100
+STATEMENT bounds_42: rows=8 prove_ms(median of 10)=12.11 best_ms=11.36 verify_ms=3.38 proof_bytes=275792
+STATEMENT fib_doubled_mod_10000: rows=16 prove_ms(median of 10)=94.08 best_ms=93.11 verify_ms=13.85 proof_bytes=499224
+STATEMENT fib_regs_89: rows=128 prove_ms(median of 10)=15.76 best_ms=15.13 verify_ms=3.96 proof_bytes=298224
+STATEMENT hopped_64: rows=8 prove_ms(median of 10)=17.96 best_ms=17.39 verify_ms=4.96 proof_bytes=364848
+STATEMENT paid_2p40: rows=8 prove_ms(median of 10)=10.72 best_ms=10.31 verify_ms=3.27 proof_bytes=269256
+STATEMENT pick: rows=8 prove_ms(median of 10)=9.50 best_ms=9.12 verify_ms=3.05 proof_bytes=263704
+STATEMENT power_2p32: rows=64 refused: column 3 row 0 holds 4294967296, and may hold 0 to 2147483647
+STATEMENT sudoku_9x9: rows=16 prove_ms(median of 10)=21.89 best_ms=21.22 verify_ms=5.52 proof_bytes=460216
+STATEMENT regs_mod_1000: rows=1024 prove_ms(median of 10)=31.82 best_ms=30.67 verify_ms=5.61 proof_bytes=435736
+STATEMENT regs_mod_2000: rows=2048 prove_ms(median of 10)=41.85 best_ms=40.92 verify_ms=5.78 proof_bytes=486704
+STATEMENT regs_mod_4000: rows=4096 prove_ms(median of 10)=59.62 best_ms=58.42 verify_ms=6.53 proof_bytes=515800
+STATEMENT regs_mod_8000: rows=8192 prove_ms(median of 10)=98.44 best_ms=97.19 verify_ms=7.81 proof_bytes=558816
+statements: 11 measured, 1 refused by zkFOL, 0 failed
+FORGERY cell_plus_one of bounds_42: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of bounds_42 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of bounds_42: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of bounds_42 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY slack_below_zero of bounds_42: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of fib_doubled_mod_10000: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of fib_doubled_mod_10000 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of fib_doubled_mod_10000: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of fib_doubled_mod_10000 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY shift_desync of fib_doubled_mod_10000: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of fib_doubled_mod_10000 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY forged_remainder of fib_doubled_mod_10000: PASS (not committable: word 18446744073709551489 does not fit its 16-bit column)
+FORGERY cell_plus_one of fib_regs_89: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of fib_regs_89 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of fib_regs_89: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of fib_regs_89 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY shift_desync of fib_regs_89: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of fib_regs_89 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY cell_plus_one of hopped_64: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of hopped_64 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of hopped_64: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of hopped_64 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY shift_desync of hopped_64: SKIPPED (shift by one row has no copy to claim)
+FORGERY wrong_read of hopped_64: PASS (proof refused: outer argument rejected at Linear)
+FORGERY wrong_read of hopped_64 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of paid_2p40: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of paid_2p40 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of paid_2p40: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of paid_2p40 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY slack_below_zero of paid_2p40: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of power_2p32: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of power_2p32 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of power_2p32: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of power_2p32 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY shift_desync of power_2p32: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of power_2p32 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY cell_plus_one of sudoku_9x9: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of sudoku_9x9 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of sudoku_9x9: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of sudoku_9x9 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY shift_desync of sudoku_9x9: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of sudoku_9x9 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY wrong_multiset of sudoku_9x9: PASS (proof refused: outer argument rejected at Linear)
+FORGERY wrong_multiset of sudoku_9x9 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of regs_mod_1000: PASS (proof refused: outer argument rejected at Linear)
+FORGERY cell_plus_one of regs_mod_1000 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of regs_mod_1000: PASS (proof refused: outer argument rejected at Linear)
+FORGERY selector_flip of regs_mod_1000 on its own bounds: PASS (proof refused: outer argument rejected at Linear)
+FORGERY shift_desync of regs_mod_1000: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY shift_desync of regs_mod_1000 on its own bounds: PASS (not committable: word 2 does not fit its 1-bit column)
+FORGERY forged_remainder of regs_mod_1000: PASS (not committable: word 18446744073709547964 does not fit its 16-bit column)
+forgeries: 38 refused by the verifier, 12 not committable, 1 skipped, 0 unsupported, 0 failed
+CHECK repeated_values honest: PASS (verifies)
+CHECK repeated_values forged: PASS (proof refused: outer argument rejected at Linear)
+CHECK shared_address honest: PASS (verifies)
+CHECK shared_address forged: PASS (proof refused: outer argument rejected at Linear)
+CHECK permuted_values honest: PASS (verifies)
+CHECK permuted_values forged: PASS (proof refused: outer argument rejected at Linear)
+binding: 118 changed statements refused, 0 accepted
