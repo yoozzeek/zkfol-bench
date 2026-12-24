@@ -1,0 +1,34 @@
+threads=2 reps=3 build=public hiding=off security_bits=100
+
+=== i64 cell: 1 word(s), 31-bit x 31-bit factors, 62-bit public product
+rows=2 trace_bits=11780 setup_ms=1.6
+RESULT i64 cell: prove_ms(median of 3)=3.56 best_ms=3.43 verify_ms=1.11 proof_bytes=19104
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 3 flipped proof byte refused: PASS (Chiplet(0) zerocheck rejected at Constraints)
+CHECK 4 false product not accepted: PASS (bus sums do not cancel)
+CHECK 5 cheating prover's proof not accepted: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 6 doubled false request refused: PASS (bus sums do not cancel)
+
+=== 768-bit cell: 12 word(s), 383-bit x 383-bit factors, 766-bit public product
+rows=2 trace_bits=265988 setup_ms=1.8
+RESULT 768-bit cell: prove_ms(median of 3)=60.53 best_ms=56.07 verify_ms=2.41 proof_bytes=293648
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 3 flipped proof byte refused: PASS (Chiplet(0) zerocheck rejected at Constraints)
+CHECK 4 false product not accepted: PASS (bus sums do not cancel)
+CHECK 5 cheating prover's proof not accepted: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 6 doubled false request refused: PASS (bus sums do not cancel)
+
+=== 7040-bit cell: 110 word(s), 3519-bit x 3519-bit factors, 7038-bit public product
+rows=2 trace_bits=9907716 setup_ms=47.1
+RESULT 7040-bit cell: prove_ms(median of 3)=1335.55 best_ms=1291.82 verify_ms=31.41 proof_bytes=3105808
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 3 flipped proof byte refused: PASS (Chiplet(0) zerocheck rejected at Constraints)
+CHECK 4 false product not accepted: PASS (bus sums do not cancel)
+CHECK 5 cheating prover's proof not accepted: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 6 doubled false request refused: PASS (bus sums do not cancel)
+BATCH i64 cell: k=29000 rows=32768 trace_bits=193003520 prove_ms=668.5 best_ms=667.2 verify_ms=3.4 proof_bytes=548720 prove_us_per_mul=23.1
+BATCH 768-bit cell: k=2350 rows=4096 trace_bits=544743424 prove_ms=1710.5 best_ms=1702.3 verify_ms=4.2 proof_bytes=802552 prove_us_per_mul=727.9
+BATCH 7040-bit cell: k=256 rows=256 trace_bits=1268187648 prove_ms=4731.5 best_ms=4506.6 verify_ms=29.2 proof_bytes=3430400 prove_us_per_mul=18482.4

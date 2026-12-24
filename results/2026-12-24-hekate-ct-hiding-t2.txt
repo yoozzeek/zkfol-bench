@@ -1,0 +1,34 @@
+threads=2 reps=3 build=ct hiding=on security_bits=100
+
+=== i64 cell: 1 word(s), 31-bit x 31-bit factors, 62-bit public product
+rows=2 trace_bits=11780 setup_ms=1.7
+RESULT i64 cell: prove_ms(median of 3)=17.82 best_ms=16.85 verify_ms=4.30 proof_bytes=285136
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 3 flipped proof byte refused: PASS (outer argument rejected at Coverage)
+CHECK 4 false product not accepted: PASS (outer argument rejected at Linear)
+CHECK 5 cheating prover's proof not accepted: PASS (outer argument rejected at Linear)
+CHECK 6 doubled false request refused: PASS (outer argument rejected at Linear)
+
+=== 768-bit cell: 12 word(s), 383-bit x 383-bit factors, 766-bit public product
+rows=2 trace_bits=265988 setup_ms=2.3
+RESULT 768-bit cell: prove_ms(median of 3)=79.83 best_ms=72.16 verify_ms=8.82 proof_bytes=389576
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 3 flipped proof byte refused: PASS (outer argument rejected at Coverage)
+CHECK 4 false product not accepted: PASS (outer argument rejected at Linear)
+CHECK 5 cheating prover's proof not accepted: PASS (outer argument rejected at Linear)
+CHECK 6 doubled false request refused: PASS (outer argument rejected at Linear)
+
+=== 7040-bit cell: 110 word(s), 3519-bit x 3519-bit factors, 7038-bit public product
+rows=2 trace_bits=9907716 setup_ms=64.0
+RESULT 7040-bit cell: prove_ms(median of 3)=1508.95 best_ms=1466.01 verify_ms=116.42 proof_bytes=1010392
+CHECK 1 verifier without factors accepts honest proof: PASS
+CHECK 2 proof refused for product c+1: PASS (Chiplet(0) zerocheck rejected at Sumcheck)
+CHECK 3 flipped proof byte refused: PASS (outer argument rejected at Coverage)
+CHECK 4 false product not accepted: PASS (outer argument rejected at Linear)
+CHECK 5 cheating prover's proof not accepted: PASS (outer argument rejected at Linear)
+CHECK 6 doubled false request refused: PASS (outer argument rejected at Linear)
+BATCH i64 cell: k=29000 rows=32768 trace_bits=193003520 prove_ms=781.9 best_ms=777.5 verify_ms=8.0 proof_bytes=749688 prove_us_per_mul=27.0
+BATCH 768-bit cell: k=2350 rows=4096 trace_bits=544743424 prove_ms=1749.5 best_ms=1739.5 verify_ms=11.4 proof_bytes=840288 prove_us_per_mul=744.5
+BATCH 7040-bit cell: k=256 rows=256 trace_bits=1268187648 prove_ms=4926.0 best_ms=4711.5 verify_ms=117.9 proof_bytes=1315264 prove_us_per_mul=19242.1
