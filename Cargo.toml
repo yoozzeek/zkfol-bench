@@ -1,0 +1,45 @@
+[package]
+name = "zkfol-bench"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+description = "zkFOL's wide integer products and statements on hekate, beside BitZ and Plonky3"
+publish = false
+
+[features]
+ct = ["hekate-prover-sys/ct"]
+public = [
+    "hekate-prover-sys/public",
+    "hekate-math/table-math",
+    "hekate-verifier/table-math",
+]
+
+[dependencies]
+hekate-core = "0.40"
+hekate-crypto = "0.40"
+hekate-gadgets = "0.40"
+hekate-math = { version = "0.13", features = ["std", "parallel"] }
+hekate-program = "0.40"
+hekate-prover-sys = "0.40"
+hekate-sdk = "0.40"
+hekate-verifier = "0.40"
+rand = "0.9"
+rayon = "1.11"
+sha2 = "0.11"
+zeroize = { version = "1.8", features = ["alloc"] }
+zkfol_field = { git = "https://github.com/Modulus-zkFOL/zkFOL-Plus", rev = "42def99b5307a8ddfc5525a3f1379a81d8b19a83" }
+
+[patch.crates-io]
+hekate-core = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+hekate-crypto = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+hekate-gadgets = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+hekate-program = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+hekate-prover-sys = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+hekate-sdk = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+hekate-verifier = { git = "https://github.com/oumuamua-labs/hekate", rev = "106fca5948561652364c64d0b3a54fa035b46dc0" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
