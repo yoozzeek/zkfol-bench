@@ -1,0 +1,13 @@
+threads=1 reps=10 field=goldilocks security=100 private=false
+STATEMENT bounds_42: rows=8 prove_ms(median of 10)=122.32 best_ms=120.68 verify_ms=2.06 proof_bytes=92982
+STATEMENT fib_doubled_mod_10000: rows=16 prove_ms(median of 10)=132.44 best_ms=132.25 verify_ms=3.10 proof_bytes=124803
+STATEMENT fib_regs_89: rows=128 prove_ms(median of 10)=19.85 best_ms=19.52 verify_ms=2.73 proof_bytes=131286
+STATEMENT hopped_64: rows=8 prove_ms(median of 10)=37.65 best_ms=36.85 verify_ms=3.29 proof_bytes=164398
+STATEMENT paid_2p40: rows=8 prove_ms(median of 10)=48.64 best_ms=48.36 verify_ms=2.31 proof_bytes=109486
+STATEMENT pick: rows=8 prove_ms(median of 10)=68.80 best_ms=67.94 verify_ms=0.52 proof_bytes=33541
+STATEMENT power_2p32: rows=64 prove_ms(median of 10)=11.17 best_ms=10.97 verify_ms=2.31 proof_bytes=92163
+STATEMENT sudoku_9x9: rows=16 prove_ms(median of 10)=18.94 best_ms=18.49 verify_ms=4.06 proof_bytes=206294
+STATEMENT regs_mod_1000: rows=1024 prove_ms(median of 10)=32.65 best_ms=31.78 verify_ms=4.67 proof_bytes=191292
+STATEMENT regs_mod_2000: rows=2048 prove_ms(median of 10)=74.72 best_ms=74.30 verify_ms=5.50 proof_bytes=218307
+STATEMENT regs_mod_4000: rows=4096 prove_ms(median of 10)=150.74 best_ms=149.81 verify_ms=6.17 proof_bytes=246924
+STATEMENT regs_mod_8000: rows=8192 prove_ms(median of 10)=198.34 best_ms=197.58 verify_ms=6.87 proof_bytes=268715
