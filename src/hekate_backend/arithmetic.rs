@@ -61,7 +61,6 @@ impl Value {
 
     fn shifted(self, by: u32) -> Option<Self> {
         let shift = self.shift + by;
-
         match shift < 64 {
             true => Some(Self {
                 source: self.source,
@@ -155,7 +154,6 @@ impl Plan {
 
             for factor in spec.program.factors(root) {
                 let (pos, neg) = plan.lower(factor, spec, maxima, downs)?;
-
                 match verdict(pos, neg) {
                     Verdict::Holds => holds = true,
                     Verdict::Never => {}
@@ -183,7 +181,6 @@ impl Plan {
     /// `not_last`, as zkFOL's roots skip the trace's last row.
     pub(crate) fn emit(&self, cs: &ConstraintSystem<F>, columns: &Columns, not_last: usize) {
         let zero = cs.constant(F::ZERO);
-
         for gadget in &self.gadgets {
             match gadget {
                 Gadget::Add { x, y, sum, carries } => {
@@ -199,6 +196,7 @@ impl Plan {
                     let wx = self.widths[*pp0] as usize;
                     let xs = bits(cs, columns, &self.widths, x, wx);
                     let ys = bits(cs, columns, &self.widths, y, y.width());
+
                     let mut acc = word_bits(cs, columns, *pp0, wx);
 
                     for (k, &pp) in acc.iter().enumerate() {
@@ -212,6 +210,7 @@ impl Plan {
                         let a: Vec<Expr<'_, F>> = (0..width)
                             .map(|k| acc.get(k).copied().unwrap_or(zero))
                             .collect();
+
                         let b: Vec<Expr<'_, F>> = (0..width)
                             .map(|k| match k.checked_sub(j) {
                                 Some(i) if i < wx => ys[j] * xs[i],
@@ -231,7 +230,6 @@ impl Plan {
         }
 
         let gate = cs.col(not_last);
-
         for root in &self.roots {
             match root {
                 Root::Holds => {}
@@ -304,7 +302,6 @@ impl Plan {
 
     fn lower(&mut self, ops: &[Op], spec: &Spec, maxima: &[u128], downs: &[Down]) -> Option<Sides> {
         let mut stack: Vec<Sides> = Vec::new();
-
         for &op in ops {
             let sides = match op {
                 Op::Up(column) => {
@@ -422,7 +419,6 @@ impl Plan {
 
         for (bit, negative) in signed_digits(by) {
             let term = x.shifted(bit);
-
             match negative {
                 false => pos = self.add(pos, term),
                 true => neg = self.add(neg, term),

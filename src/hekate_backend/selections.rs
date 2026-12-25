@@ -177,7 +177,6 @@ impl Pairs {
 
     pub(super) fn connect(&self, cx: &mut Circuit<F>, index: usize, cells: &[Stored]) {
         let bus = format!("zkfol::permuted::{index}");
-
         for emission in self.first.iter().chain(&self.second) {
             let key = vec![
                 (Source::Column(emission.list.index()), PAIR),
@@ -479,8 +478,10 @@ fn sparse(
 ) -> Col {
     let mut values = vec![0; rows];
     let mut shape = Vec::new();
+
     for (row, value) in entries {
         values[row] = value;
+
         shape.push((row, F::from(u128::from(value))));
     }
 
@@ -519,8 +520,8 @@ fn tags(
         .collect()
 }
 
-/// Finds for each cell of `second` its position in `first` by
-/// value, in order, and zero once no equal value is left.
+/// Finds for each cell of `second` its position in `first`
+/// by value, in order, and zero once no equal value is left.
 fn matched(first: &[Cell], second: &[Cell], cells: &[&[i64]]) -> Vec<u64> {
     let mut positions: HashMap<i64, VecDeque<usize>> = HashMap::new();
     for (position, &(column, row)) in first.iter().enumerate() {

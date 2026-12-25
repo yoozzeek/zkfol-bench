@@ -228,12 +228,10 @@ fn time(statement: &Statement, settings: &Settings) -> Timed {
             Ok(proved) => proved,
             Err(error @ BackendError::Refused(_)) => {
                 println!("STATEMENT {}: rows={rows} refused: {error}", statement.name);
-
                 return Timed::Refused;
             }
             Err(error) => {
                 println!("STATEMENT {}: rows={rows} FAIL ({error})", statement.name);
-
                 return Timed::Failed;
             }
         };
@@ -255,7 +253,6 @@ fn time(statement: &Statement, settings: &Settings) -> Timed {
                     "STATEMENT {}: rows={rows} FAIL (honest proof: {error})",
                     statement.name
                 );
-
                 return Timed::Failed;
             }
         }
@@ -380,12 +377,12 @@ fn forge(
     config: &Config,
 ) -> Result<Tally, RunError> {
     let mut tally = Tally::default();
-
     for forgery in forgeries {
         let honest = statements
             .iter()
             .find(|statement| statement.name == forgery.statement)
             .ok_or_else(|| RunError::Unknown(forgery.statement.clone()))?;
+
         let spec = &honest.spec;
         let label = format!("{} of {}", forgery.name, honest.name);
 
@@ -475,7 +472,6 @@ fn stated(spec: &Spec, witness: &[Vec<i64>], private: bool) -> Option<Vec<Bound>
 /// alone in characteristic two; returns how many checks failed.
 fn counterexamples(config: &Config) -> Result<usize, RunError> {
     let mut failed = 0;
-
     for case in [repeated_values(), shared_address(), permuted_values()] {
         let Counterexample {
             name,
@@ -488,6 +484,7 @@ fn counterexamples(config: &Config) -> Result<usize, RunError> {
             name: name.to_string(),
             refusal: refusal.to_string(),
         })?;
+
         let bounds =
             stated(&read, &honest, config.zero_knowledge).ok_or_else(|| RunError::Honest {
                 name: name.to_string(),
@@ -627,6 +624,7 @@ fn bind(statements: &[Statement], settings: &Settings) -> Result<usize, RunError
         .iter()
         .find(|statement| statement.name == "regs_mod_1000")
         .ok_or_else(|| RunError::Unknown(String::from("regs_mod_1000")))?;
+
     let config = &settings.config;
     let spec = &machine.bytes;
 
@@ -736,7 +734,6 @@ fn regs_mod(base: &[u8], steps: usize) -> Option<(Vec<u8>, Vec<Vec<i64>>)> {
         .copy_from_slice(&((rows - steps + 1) as u32).to_be_bytes());
 
     let mut trace = vec![[1, 1, 1, 0, 1, 0, MODULUS - 2]; rows];
-
     for row in (0..steps - 1).rev() {
         let [index, number, before, ..] = trace[row + 1];
         let sum = number + before;
