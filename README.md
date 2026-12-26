@@ -6,6 +6,12 @@ of its own, Plonky3 among them. This repository proves the same products on Heka
 zkFOL's statements on Hekate beside zkFOL's Plonky3 backend, each pair on one machine. It compares
 prove time, verify time, proof size and peak memory, and Hekate also runs with the witness hidden.
 
+> [!NOTE]
+> Hekate is built on binary fields, where addition is XOR, and integers are not its native workload: it builds
+> every sum and product of zkFOL's statements from carry chains over bits. This repository measures that case
+> because it shows where Hekate can improve. On one thread with hiding, Hekate proves every statement faster
+> than zkFOL's Plonky3 backend except `fib_doubled_mod_10000`.
+
 > [!IMPORTANT]
 > This repository's code is MIT OR Apache-2.0. It runs on Hekate, which is AGPL-3.0 or commercial, and Hekate's
 > license travels with the product that ships it. The prover shared library in `prover/` comes from Oumuamua Labs
